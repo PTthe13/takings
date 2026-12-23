@@ -2,7 +2,7 @@
 
 A free Mac menu bar app that shows what all your Stripe accounts made, after fees, refunds and disputes.
 
-**[Download the latest version](https://github.com/PTthe13/takings/releases/latest/download/Takings.zip)** or read more on [the website](https://ptthe13.github.io/takings/).
+**[Download the latest version](https://github.com/PTthe13/takings/releases/latest/download/Takings.zip)** or read more on [the website](https://takings.pedrothomaz.pt/).
 
 This repository holds the web page and the downloads. The source code isn't public. All rights reserved.
 
