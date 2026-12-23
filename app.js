@@ -15,7 +15,9 @@ function panel(p,open){const v=V[p],t=sum(v);
 function rows(p){const v=V[p],m=Math.max(...v);return v.map((n,i)=>{const w=(n/m*100).toFixed(1)+'%',q=parts(n);
  return `<tr style="background:linear-gradient(90deg,${COL[i]} ${w},#F3F4F2 ${w})"><th scope="row">${P[i]}</th>${q.map(x=>`<td class="x">${x}</td>`).join('')}<td class="net">${i===1?'≈ ':''}${eur(n)}${i===1?'<sup>2</sup>':''}</td></tr>`}).join('')}
 if(typeof document!=='undefined'){
+ if(/Windows/.test(navigator.userAgent)){document.documentElement.classList.add('win');document.querySelectorAll('.get').forEach(g=>g.prepend(g.querySelector('[data-win]')))}
+ if(document.getElementById('panel')){
  let p='month',open=-1;const $=id=>document.getElementById(id);
  const draw=key=>{$('panel').innerHTML=panel(p,open);$('tabs').innerHTML=tabs(p,'table');$('rows').innerHTML=rows(p);$('vs').textContent=VS[p];$('total').textContent=eur(sum(V[p]));document.querySelector(`[data-key="${key}"]`)?.focus({preventScroll:true})};
- document.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;if(b.dataset.period)p=b.dataset.period;else open=open===+b.dataset.band?-1:+b.dataset.band;draw(b.dataset.key)});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;if(b.dataset.period)p=b.dataset.period;else open=open===+b.dataset.band?-1:+b.dataset.band;draw(b.dataset.key)});}
 }else globalThis.TAKINGS={panel,rows,tabs,VS,V,eur,sum};

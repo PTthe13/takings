@@ -1,0 +1,33 @@
+# Takings
+
+> A free app for Mac and Windows that shows what all your Stripe accounts made, after fees, refunds and disputes. Read-only keys, no account, no tracking.
+
+Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9 (beta).
+
+## Facts
+
+- Platforms: macOS 14 or later (Apple silicon and Intel), Windows 11, Windows 10 version 1903 or later
+- Price: free, no account
+- Works with: Stripe only
+- Access: one restricted Stripe key (rk_) for each account, with the single permission Balance: Read. Full-access keys (sk_) are refused
+- Where data stays: on your computer. Keys are in the Mac's Keychain or Windows Credential Manager. The app contacts only Stripe and the European Central Bank
+- Not included: customers, invoices, subscriptions or MRR, other payment providers, a phone app
+- Alternative made by Stripe: Stripe Organizations, a full dashboard for several accounts
+
+## Download
+
+- [Takings for Mac](https://github.com/PTthe13/takings/releases/latest/download/Takings.zip): zip file, notarized by Apple
+- [Takings for Windows](https://github.com/PTthe13/takings/releases/latest/download/TakingsSetup.exe): installs for one user, not signed yet
+
+## Pages
+
+- [Home page](https://takings.pedrothomaz.pt/): example, method, measurements and questions
+- [How to see several Stripe accounts in one place](https://takings.pedrothomaz.pt/guides/multiple-stripe-accounts-one-total/): Four ways to add up revenue from several Stripe accounts: Stripe Organizations, switching accounts, a spreadsheet, or a small app that shows one total.
+- [How to create a read-only Stripe key](https://takings.pedrothomaz.pt/guides/read-only-stripe-key/): Create a Stripe key that can only read, step by step: which button to press now that Stripe calls restricted keys secret keys, and which permissions to pick.
+- [Why your Stripe payout doesn’t match your sales](https://takings.pedrothomaz.pt/guides/stripe-payout-doesnt-match-sales/): A Stripe payout is smaller, later and grouped differently from your sales. Here are the six usual reasons, and how to reconcile the two.
+- [Gross and net revenue in Stripe](https://takings.pedrothomaz.pt/guides/stripe-gross-vs-net-revenue/): What to add and subtract to get net revenue from Stripe: payments, fees, refunds and disputes, and why payouts, top-ups and VAT need care.
+- [Why Stripe’s daily total differs from yours](https://takings.pedrothomaz.pt/guides/stripe-time-zone-daily-totals/): Stripe reports can use your account’s time zone or UTC, so a late sale can land on another day. How to check which one you’re looking at.
+
+## Full text
+
+- [llms-full.txt](https://takings.pedrothomaz.pt/llms-full.txt): the questions, method and guides in one file

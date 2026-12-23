@@ -1,0 +1,248 @@
+# Takings
+
+> A free app for Mac and Windows that shows what all your Stripe accounts made, after fees, refunds and disputes. Read-only keys, no account, no tracking.
+
+Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9 (beta).
+
+## Facts
+
+- Platforms: macOS 14 or later (Apple silicon and Intel), Windows 11, Windows 10 version 1903 or later
+- Price: free, no account
+- Works with: Stripe only
+- Access: one restricted Stripe key (rk_) for each account, with the single permission Balance: Read. Full-access keys (sk_) are refused
+- Where data stays: on your computer. Keys are in the Mac's Keychain or Windows Credential Manager. The app contacts only Stripe and the European Central Bank
+- Not included: customers, invoices, subscriptions or MRR, other payment providers, a phone app
+- Alternative made by Stripe: Stripe Organizations, a full dashboard for several accounts
+
+## How the total is worked out
+
+- **What counts:** Payments, less Stripe’s fees, refunds and disputes. Disputes you win are added back. Payouts to your bank, top-ups, transfers and reserves are left out, because they aren’t revenue.
+- **Currencies:** Each sale is converted at the European Central Bank rate for the day it happened. Converted amounts are marked ≈.
+- **VAT:** Totals may include VAT you’ve collected. Stripe’s balance doesn’t separate it.
+- **Time zones:** Days start at midnight in your computer’s time zone. Your Stripe Dashboard may use another one, so a late sale can land on a different day there.
+- **Your keys:** Each project connects with a restricted Stripe key that can only read your balance. Keys are stored in your Mac’s Keychain or in Windows Credential Manager, and full-access keys are refused.
+- **Privacy:** There’s no Takings server, account or tracking. The app contacts only Stripe and the European Central Bank.
+
+## Measurements
+
+- Processor time while waiting: 0 seconds on Mac, 0 seconds on Windows
+- Memory while waiting: 23 MB on Mac, 13 MB on Windows
+- Memory with the panel open: 28 MB on Mac, 18 MB on Windows
+- Download: 1.3 MB on Mac, 0.2 MB on Windows
+
+Version 0.9, measured on one Mac with Apple silicon and one PC with Windows 11, with example projects. Waiting was measured over one minute.
+
+## Questions
+
+### How do I see the revenue of several Stripe accounts in one place?
+
+Add each account to Takings with its own read-only key. The app adds up what they made, after fees, refunds and disputes, and shows one total in your menu bar on a Mac, or next to the clock on Windows.
+
+### Doesn’t Stripe already have a combined view?
+
+Yes. Stripe Organizations shows several accounts in one dashboard. Takings is for when you only want the number, without opening a dashboard.
+
+### How do I connect a project?
+
+Click “Create a read-only key in Stripe” in the app. It opens Stripe’s key form with the one permission Takings needs, Balance: Read. Create the key, paste it into Takings, then repeat for each account.
+
+### Can Takings move money or see my customers?
+
+No. The key can only read your balance, and Takings doesn’t keep customer names, emails or payment descriptions.
+
+### Why doesn’t the total match my Stripe payout?
+
+A payout is money moving to your bank, often days after the sale. Takings counts each sale, fee and refund on the day it happened.
+
+### Is the Windows version the same?
+
+It has the same features. Windows shows only an icon next to the clock, so point at it to see the total, or click it for the whole panel. The widget sits on your desktop.
+
+### Why does Windows warn me about the download?
+
+The Windows file isn’t signed yet, so Windows may say it doesn’t recognise the app. Choose More info, then Run anyway. The file’s SHA-256 is in the release notes on GitHub. Apple has checked the Mac app.
+
+### Does it work with PayPal or other payment providers?
+
+No. Takings only reads Stripe.
+
+### Is Takings free?
+
+Yes. There’s nothing to pay and no account to create.
+
+## How to see several Stripe accounts in one place
+
+Page: https://takings.pedrothomaz.pt/guides/multiple-stripe-accounts-one-total/
+
+Use Stripe Organizations if you want a full dashboard for several accounts: it’s made by Stripe and can combine up to 75. If you only want to know how much all your projects made, a small app such as Takings shows one total in your menu bar or next to the Windows clock.
+
+Stripe asks you to use a separate account for each project, website or business that runs independently. That keeps tax details and bank statements clean, but it splits your revenue across several dashboards.
+
+### 1. Stripe Organizations
+
+An organization groups accounts you already have and gives you one dashboard for transactions, customers, disputes and reports. You can add up to 75 accounts, and each account can belong to only one organization.
+
+To create one, open the account picker in the Stripe Dashboard, choose Create, then Create organization. You need to be a Super Administrator of every account you add. If your accounts settle in different currencies, the consolidated reports show one currency at a time.
+
+**Best for:** businesses that need reports, team roles and search across accounts.
+
+### 2. Switching accounts in the Dashboard
+
+If your accounts share one login, click the account name in the top left corner and pick another. It needs no setup, but you see one account at a time and add up the totals yourself.
+
+**Best for:** two accounts that you check now and then.
+
+### 3. A spreadsheet
+
+Download the Balance report from each account and add the figures up. You get full control, including your own exchange rates, and the work comes back every month.
+
+**Best for:** monthly bookkeeping.
+
+### 4. Takings
+
+Takings is a free app for Mac and Windows. Each account connects with a key that can only read its balance. The app adds up what they made today, this month, this year or in all, after fees, refunds and disputes, and converts other currencies at the European Central Bank’s rate for the day of each sale.
+
+It doesn’t show customers, invoices or subscriptions, and it only works with Stripe.
+
+**Best for:** people with several projects who want one number without opening a dashboard.
+
+### Side by side
+
+| 
+|  | Organizations | Switching | Spreadsheet | Takings |
+| --- | --- | --- | --- | --- |
+One total for all accounts | Yes, per currency in reports | No | Yes, by hand | Yes |
+| Several currencies in one total | One at a time in reports | No | With your own rates | Yes, at daily rates |
+| Customers and invoices | Yes | Yes | No | No |
+| Always visible | No | No | No | Yes |
+
+Sources: [Stripe Organizations](https://docs.stripe.com/get-started/account/orgs), [Build an organization](https://docs.stripe.com/get-started/account/orgs/build), [Multiple separate accounts](https://docs.stripe.com/get-started/account/multiple-accounts), [Reports for multiple accounts](https://docs.stripe.com/reports/multiple-accounts)
+
+## How to create a read-only Stripe key
+
+Page: https://takings.pedrothomaz.pt/guides/read-only-stripe-key/
+
+In the Stripe Dashboard, open API keys, click Create secret key, choose custom permissions, set only what the app needs to Read and leave the rest on None. The finished key starts with rk_live_, which shows that it’s restricted.
+
+### Step by step
+
+1. Open [API keys](https://dashboard.stripe.com/apikeys) in the Stripe Dashboard and check that you’re in the right account and in live mode.
+2. Click **Create secret key**.
+3. On the permissions screen, choose custom permissions. Don’t choose full access.
+4. Give the key a name that says who uses it, such as Takings.
+5. Set the resources the app needs to **Read**. Leave everything else on **None**.
+6. Click **Create key** and confirm with your two-factor code.
+7. Copy the key straight away. Stripe doesn’t show it again.
+
+### Why the button says “secret key”
+
+Stripe used to have a separate button for restricted keys. For new users it now calls them secret keys as well, and the permissions you choose make the difference. The start of the key still tells you which kind you have.
+
+| 
+| Starts with | What it is | Share it with an app? |
+| --- | --- | --- |rk_live_ | Restricted key: does only what you allowed | Yes, with the fewest permissions that work |
+| sk_live_ | Full access: can do anything in the account | No |
+| pk_live_ | Publishable key, meant for websites | It can’t read your data |
+| rk_test_, sk_test_ | Keys for test data | They never see real sales |
+
+### Which permission does a revenue app need?
+
+To add up what you made, reading the balance is enough. Balance transactions list each payment, fee, refund and dispute with its amount. An app that asks for Write access, or for payouts and transfers, needs a good reason: Stripe marks those permissions as elevated risk.
+
+Takings asks for one permission, Balance: Read, and refuses full-access keys. Its “Create a read-only key in Stripe” link opens Stripe’s form with that permission already set.
+
+### How to take access back
+
+Go to API keys, open the menu next to the key and expire it. The app that used it stops working at once, and nothing else in your account changes.
+
+Sources: [Restricted API keys](https://docs.stripe.com/keys/restricted-api-keys), [API keys](https://docs.stripe.com/keys)
+
+## Why your Stripe payout doesn’t match your sales
+
+Page: https://takings.pedrothomaz.pt/guides/stripe-payout-doesnt-match-sales/
+
+A payout is the money Stripe sends to your bank, not the money you made that day. It usually covers sales from several days earlier, and Stripe has already taken off its fees, refunds and disputes.
+
+### The six usual reasons
+
+1. **Time.** Money from a sale has to settle before it can be paid out. How long that takes depends on your country, and a first payout typically takes 7 to 14 days.
+2. **Your schedule.** With weekly or monthly payouts, one transfer covers many days of sales. Payouts due on a weekend or holiday arrive on the next business day.
+3. **Fees.** Stripe takes its fee from each payment before the money reaches your balance.
+4. **Refunds and disputes.** They come out of your balance when they happen, so they lower the next payout, even if the sale was last month. Stripe doesn’t return the original processing fee on a refund.
+5. **Currency.** If you charge in one currency and get paid in another, Stripe converts the amount first.
+6. **Time zones.** Stripe processes payments and payouts by UTC in most countries, so a late sale can belong to another day than you expect.
+
+### An example
+
+On Monday you sell for €1,000. Stripe’s fees are €45, and you refund €100 from last week. Your net for Monday is €855. None of that reaches your bank on Monday: it becomes available some days later and arrives together with what you made on other days.
+
+### How to reconcile a payout
+
+Open Reports in the Stripe Dashboard and choose Payout reconciliation. It lists the payments, fees and refunds inside each automatic payout. If you send payouts by hand, Stripe can’t match them to single payments, so use the Balance report instead.
+
+### Which number should you watch?
+
+Use payouts to check your bank account. To see how your business is doing, use net revenue on the day of each sale: payments minus fees, refunds and disputes. That’s the number Takings shows for all your Stripe accounts together.
+
+Sources: [Payouts](https://docs.stripe.com/payouts), [Payout reconciliation report](https://docs.stripe.com/reports/payout-reconciliation), [Refunds](https://docs.stripe.com/refunds)
+
+## Gross and net revenue in Stripe
+
+Page: https://takings.pedrothomaz.pt/guides/stripe-gross-vs-net-revenue/
+
+Gross is everything customers paid. Net is gross minus Stripe’s fees, refunds and disputes. Payouts, top-ups and transfers are money moving between accounts, so they don’t belong in either.
+
+### What to count
+
+| 
+| In your Stripe balance | Gross | Net |
+| --- | --- | --- |Payments | Add | Add |
+| Stripe’s fees, and tax on them | Leave out | Subtract |
+| Refunds | Leave out | Subtract |
+| Disputes you lose | Leave out | Subtract, with their fee |
+| Disputes you win | Leave out | Add back |
+| Payouts to your bank | Leave out | Leave out |
+| Top-ups, transfers and reserves | Leave out | Leave out |
+
+### An example month
+
+Customers pay €1,642.00. Stripe’s fees are €68.40, and refunds and disputes come to €87.60. Gross is €1,642.00 and net is €1,486.00.
+
+### VAT and sales tax
+
+If you collect VAT through Stripe, it’s part of what the customer paid, so it’s in your gross and in your net. Your balance has no separate line for it. Take it off before you treat the number as income. Stripe Tax and your invoices show how much you collected.
+
+### Several currencies
+
+Convert each sale at the rate for the day it happened. If you convert the whole month at today’s rate, last month’s total changes every time you look.
+
+### Where to find these numbers
+
+In the Stripe Dashboard, open Reports and choose Balance. Its Balance change from activity section shows gross, fees and net by category for one account. For several accounts at once, use Stripe Organizations, or Takings if you only want the total.
+
+Sources: [Balance report](https://docs.stripe.com/reports/balance), [Balance transaction types](https://docs.stripe.com/reports/balance-transaction-types), [How disputes work](https://docs.stripe.com/disputes)
+
+## Why Stripe’s daily total differs from yours
+
+Page: https://takings.pedrothomaz.pt/guides/stripe-time-zone-daily-totals/
+
+A day in a Stripe report starts at midnight in your account’s time zone or in UTC, depending on what you choose. If you live somewhere else, sales near midnight land on a different day than you expect. The total over a longer period barely changes.
+
+### An example
+
+You’re in New York, five hours behind UTC in winter. A customer pays at 8 pm on Tuesday. In UTC it’s already 1 am on Wednesday, so a report in UTC counts the sale on Wednesday. Your own Tuesday looks one sale short.
+
+### How to check the time zone
+- **Financial reports:** you can switch between your account’s time zone and UTC. The choice affects the date filter and the times shown in the report.
+- **Payouts:** Stripe processes payments and payouts by UTC, except in Asia-Pacific markets.
+- **The API:** times are Unix timestamps, which have no time zone. Each app decides where a day starts.
+
+### Several accounts, several time zones
+
+If your accounts are set to different time zones, “today” isn’t the same 24 hours in each of them. Before you compare or add up daily totals, set every report to UTC.
+
+### What Takings does
+
+Takings starts every day at midnight in your computer’s time zone, for all accounts. “Today” is your today, wherever your accounts are registered. When you travel, it follows your computer’s clock.
+
+Sources: [Report options](https://docs.stripe.com/reports/options), [Payout schedule](https://docs.stripe.com/payouts#payout-schedule)
