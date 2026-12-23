@@ -4,7 +4,7 @@ A free app for Mac and Windows that shows what all your Stripe accounts made, af
 
 ![Takings](img/preview.png)
 
-**[Download for Mac](https://github.com/PTthe13/takings/releases/latest/download/Takings.zip)** or **[Download for Windows](https://github.com/PTthe13/takings/releases/latest/download/TakingsSetup.exe)**. Read more on [the website](https://takings.pedrothomaz.pt/).
+**[Download for Mac](https://github.com/PTthe13/takings/releases/latest/download/Takings.dmg)** or **[Download for Windows](https://github.com/PTthe13/takings/releases/latest/download/TakingsSetup.exe)**. Read more on [the website](https://takings.pedrothomaz.pt/).
 
 This repository holds the web page and the downloads. The source code isn't public. All rights reserved.
 

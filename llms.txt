@@ -2,7 +2,7 @@
 
 > A free app for Mac and Windows that shows what all your Stripe accounts made, after fees, refunds and disputes. Read-only keys, no account, no tracking.
 
-Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9 (beta).
+Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9.1 (beta).
 
 ## Facts
 
@@ -10,13 +10,13 @@ Takings answers one question: how much did all my Stripe projects make? It shows
 - Price: free, no account
 - Works with: Stripe only
 - Access: one restricted Stripe key (rk_) for each account, with the single permission Balance: Read. Full-access keys (sk_) are refused
-- Where data stays: on your computer. Keys are in the Mac's Keychain or Windows Credential Manager. The app contacts only Stripe and the European Central Bank
+- Where data stays: on your computer. Keys are in the Mac's Keychain or Windows Credential Manager. The app contacts only Stripe and the European Central Bank, and GitHub when you click "Check for updates"
 - Not included: customers, invoices, subscriptions or MRR, other payment providers, a phone app
 - Alternative made by Stripe: Stripe Organizations, a full dashboard for several accounts
 
 ## Download
 
-- [Takings for Mac](https://github.com/PTthe13/takings/releases/latest/download/Takings.zip): zip file, notarized by Apple
+- [Takings for Mac](https://github.com/PTthe13/takings/releases/latest/download/Takings.dmg): DMG, with an app notarized by Apple
 - [Takings for Windows](https://github.com/PTthe13/takings/releases/latest/download/TakingsSetup.exe): installs for one user, not signed yet
 
 ## Pages

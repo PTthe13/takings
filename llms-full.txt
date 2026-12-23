@@ -2,7 +2,7 @@
 
 > A free app for Mac and Windows that shows what all your Stripe accounts made, after fees, refunds and disputes. Read-only keys, no account, no tracking.
 
-Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9 (beta).
+Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9.1 (beta).
 
 ## Facts
 
@@ -10,7 +10,7 @@ Takings answers one question: how much did all my Stripe projects make? It shows
 - Price: free, no account
 - Works with: Stripe only
 - Access: one restricted Stripe key (rk_) for each account, with the single permission Balance: Read. Full-access keys (sk_) are refused
-- Where data stays: on your computer. Keys are in the Mac's Keychain or Windows Credential Manager. The app contacts only Stripe and the European Central Bank
+- Where data stays: on your computer. Keys are in the Mac's Keychain or Windows Credential Manager. The app contacts only Stripe and the European Central Bank, and GitHub when you click "Check for updates"
 - Not included: customers, invoices, subscriptions or MRR, other payment providers, a phone app
 - Alternative made by Stripe: Stripe Organizations, a full dashboard for several accounts
 
@@ -21,16 +21,16 @@ Takings answers one question: how much did all my Stripe projects make? It shows
 - **VAT:** Totals may include VAT you’ve collected. Stripe’s balance doesn’t separate it.
 - **Time zones:** Days start at midnight in your computer’s time zone. Your Stripe Dashboard may use another one, so a late sale can land on a different day there.
 - **Your keys:** Each project connects with a restricted Stripe key that can only read your balance. Keys are stored in your Mac’s Keychain or in Windows Credential Manager, and full-access keys are refused.
-- **Privacy:** There’s no Takings server, account or tracking. The app contacts only Stripe and the European Central Bank.
+- **Privacy:** There’s no Takings server, account or tracking. The app contacts only Stripe and the European Central Bank, and GitHub when you click “Check for updates”.
 
 ## Measurements
 
 - Processor time while waiting: 0 seconds on Mac, 0 seconds on Windows
 - Memory while waiting: 23 MB on Mac, 13 MB on Windows
 - Memory with the panel open: 28 MB on Mac, 18 MB on Windows
-- Download: 1.3 MB on Mac, 0.2 MB on Windows
+- Download: 2.9 MB on Mac, 0.2 MB on Windows
 
-Version 0.9, measured on one Mac with Apple silicon and one PC with Windows 11, with example projects. Waiting was measured over one minute.
+Processor time and memory: version 0.9, measured on one Mac with Apple silicon and one PC with Windows 11, with example projects. Waiting was measured over one minute. Downloads: version 0.9.1.
 
 ## Questions
 
