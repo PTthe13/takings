@@ -41,6 +41,10 @@ nav{display:flex;gap:24px}.get{display:inline-grid;grid-template-columns:1fr 1fr
 .faq{padding-bottom:112px}.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px;padding-top:36px}
 .dark{background:#141414;color:#fff}.dark .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:28px 48px;justify-content:space-between;align-items:center}.m thead th{border:0;font-size:15px;color:#5C5C5C;padding-bottom:8px}.m thead th+th{text-align:right}.dark p{font-size:16px;color:#BDBDBD;padding-top:10px;max-width:36em}
 footer{padding-top:28px;padding-bottom:36px;font-size:15px;color:#5C5C5C;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+.badges{overflow:hidden;padding:40px 0 12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;animation:badges 45s linear infinite}.badges:hover .track,.badges:focus-within .track{animation-play-state:paused}@keyframes badges{to{transform:translateX(-50%)}}
+.set{display:flex;align-items:center;gap:44px;padding-right:44px}.set a{flex:none;padding:4px 0}.set img{max-width:none;filter:grayscale(1);opacity:.6;transition:opacity .2s,filter .2s}.set a:hover img,.set a:focus-visible img{filter:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.badges{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.set[inert]{display:none}}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}.desk{height:auto;padding-bottom:36px}.shots{gap:40px}}
 @media(max-width:760px){.wide .g{min-width:560px}.m td{font-size:19px;padding-left:12px}.m th{font-size:16px}.x{display:none}.hero{padding-bottom:64px}.say{padding:16px 0 8px}.more,.light{padding-top:72px}.shots,.qs{grid-template-columns:minmax(0,1fr)}.frame{height:auto;padding:24px}.qs{gap:28px}.notes{padding:72px 0}.notes li{grid-template-columns:28px minmax(0,1fr)}.notes li p{grid-column:2}.faq{padding-bottom:72px}#tabs{gap:20px}}
 @media(max-width:480px){.get{display:grid;width:100%;grid-template-columns:1fr}}
