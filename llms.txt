@@ -2,7 +2,7 @@
 
 > A free app for Mac and Windows that shows what all your Stripe accounts made, after fees, refunds and disputes. Read-only keys, no account, no tracking.
 
-Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9.1 (beta).
+Takings answers one question: how much did all my Stripe projects make? It shows one net total for today, this month, this year or all time, with a coloured band for each account. It's made by Pedro Thomaz, it's free, and it isn't affiliated with Stripe. Current version: 0.9.2 (beta).
 
 ## Facts
 
